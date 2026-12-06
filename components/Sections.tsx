@@ -7,9 +7,10 @@ import Icon, { WaIcon } from './Icon';
 import Svg from './Svg';
 import Reveal from './Reveal';
 import SectionHead from './SectionHead';
-import { mock, post } from '@/lib/mockups';
+import { post } from '@/lib/mockups';
 import * as D from '@/lib/data';
 import A from './A';
+import Shot, { type ShotId } from './Shot';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -212,7 +213,7 @@ function WorkCard({ w, i }: { w: D.Work; i: number }) {
   return (
     <motion.div className="wk-w" whileHover={{ y: -6 }} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (i % 3) * .08, duration: .6, ease }}>
       <A className="wk" href={`/work/${w.id}/`}>
-        <div className="pic"><Svg html={mock[w.id]('wk-' + w.id + i)} label={'واجهة ' + w.t} /></div>
+        <div className="pic"><Shot id={w.id as ShotId} label={'واجهة ' + w.t} /></div>
         <div className="tx">
           <span className="k">{w.k}</span><h3>{w.t}</h3><p>{w.d}</p>
           <div className="tags">{w.g.map(t => <span key={t}>{t}</span>)}</div>

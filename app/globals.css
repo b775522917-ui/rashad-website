@@ -63,7 +63,7 @@ p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .hero-in{max-width:1240px;margin-inline:auto;padding:clamp(28px,5vw,64px) max(4vw,16px) 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:min(78svh,720px)}
 .hero-k{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:14.5px;color:#C9D6E1}
 .hero-k i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(34,169,224,.25)}
-.hero h1{font-size:clamp(34px,4.3vw,58px);font-weight:900;line-height:1.3;margin-top:22px;letter-spacing:-.015em}
+.hero h1{font-size:clamp(32px,3.9vw,52px);font-weight:900;line-height:1.3;margin-top:22px;letter-spacing:-.015em}
 .hero h1 span{display:block}
 .gold-t{background:linear-gradient(90deg,var(--cy),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-txt p{color:#B4C4D2;font-size:18px;max-width:50ch;margin-top:20px}
@@ -513,3 +513,14 @@ th{background:rgba(255,255,255,.04)}tbody tr:hover{background:rgba(34,169,224,.0
 .mark{position:relative;width:36%;border-radius:28%;box-shadow:0 0 0 1px rgba(25,240,195,.35),0 30px 80px -20px rgba(25,240,195,.55);animation:float 9s ease-in-out infinite}
 .orb{z-index:2}.t1{top:10%;right:6%}.t2{top:30%;left:0}.t3{bottom:16%;right:0}.t4{bottom:4%;left:14%}
 @media(max-width:640px){.orb.t2,.orb.t4{display:none}.vis.me .chip{display:inline-flex}}
+/* real screenshots */
+.shot{border-radius:14px;overflow:hidden;background:#0b1220;border:1px solid rgba(120,190,230,.18);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.shot-bar{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#121d2d;border-bottom:1px solid rgba(120,190,230,.12);direction:ltr}
+.shot-bar i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.shot-bar i:nth-child(2){background:#febc2e}.shot-bar i:nth-child(3){background:#28c840}
+.shot-bar span{flex:0 0 40%;height:14px;border-radius:7px;background:rgba(255,255,255,.06);margin-inline:auto}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:1.6;object-fit:cover;object-position:top right;transition:transform .6s var(--ease)}
+.wk .pic .shot img{transform-origin:top center}.wk:hover .pic .shot img{transform:scale(1.03)}
+.screen .shot{border-radius:8px;border:0;box-shadow:none}
+.browser .shot{border:0;box-shadow:none}
+.case-shot .shot{max-width:1100px;margin-inline:auto;border-radius:18px}
+.case-shot .shot-bar{height:38px}.case-shot .shot-bar i{width:11px;height:11px}

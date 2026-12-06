@@ -3,12 +3,11 @@ import { notFound } from 'next/navigation';
 import PageHero from '@/components/PageHero';
 import SectionHead from '@/components/SectionHead';
 import Reveal from '@/components/Reveal';
-import Svg from '@/components/Svg';
 import Icon from '@/components/Icon';
 import A from '@/components/A';
 import { Work, CtaBand } from '@/components/Sections';
 import { works, workMore, serviceCats, wa } from '@/lib/data';
-import { mock } from '@/lib/mockups';
+import Shot, { type ShotId } from '@/components/Shot';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return works.map(w => ({ id: w.id })); }
@@ -26,8 +25,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       </PageHero>
       <section className="band case">
         <div className="wrap">
-          <Reveal className="case-shot"><div className="screen"><Svg html={mock[w.id]('case-' + w.id)} label={'واجهة ' + w.t} /></div><div className="base" /></Reveal>
-          <p className="note center">واجهة توضيحية ببيانات نموذجية.</p>
+          <Reveal className="case-shot"><Shot id={w.id as ShotId} label={'واجهة ' + w.t} /></Reveal>
+          <p className="note center">{w.id === 'tea' ? 'لقطة من النظام الفعلي.' : 'واجهة توضيحية ببيانات نموذجية.'}</p>
           <div className="case-g">
             <Reveal className="case-c"><h3><Icon n="grid" /> ماذا يقدم</h3><ul>{w.f.map(f => <li key={f}>{f}</li>)}</ul></Reveal>
             <Reveal delay={.08} className="case-c"><h3><Icon n="edit" /> ما قمت به</h3><ul>{m.role.map(f => <li key={f}>{f}</li>)}</ul></Reveal>

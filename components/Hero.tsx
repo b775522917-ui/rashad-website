@@ -7,8 +7,9 @@ import Icon from './Icon';
 import A from './A';
 import Svg from './Svg';
 import Counter from './Counter';
+import Shot from './Shot';
 import logo from './logo.png';
-import { mock, post } from '@/lib/mockups';
+import { post } from '@/lib/mockups';
 import { stats } from '@/lib/data';
 
 const DELAY = 6500;
@@ -36,7 +37,7 @@ function Visual({ i }: { i: number }) {
   if (i === 0) return (
     <div className="vis">
       <motion.div className="laptop" initial={{ opacity: 0, y: 50, rotateX: 12 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} transition={{ duration: .9, ease: [0.22, 1, 0.36, 1] }}>
-        <div className="screen"><Svg html={mock.tea('hero-tea')} /></div><div className="base" />
+        <div className="screen"><Shot id="tea" chrome={false} /></div><div className="base" />
       </motion.div>
       <motion.div className="codecard" initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .35, duration: .7 }}>
         <div className="dots"><i /><i /><i /></div>
@@ -64,7 +65,7 @@ function Visual({ i }: { i: number }) {
   return (
     <div className="vis">
       <motion.div className="browser" initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9, ease: [0.22, 1, 0.36, 1] }}>
-        <Svg html={mock.ads('hero-ads')} />
+        <Shot id="ads" />
       </motion.div>
       <motion.div className="kpi k1" initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .4 }}><small>الوصول</small><b>184K</b><span className="up">▲ نمو مستمر</span></motion.div>
       <motion.div className="kpi k2" initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .55 }}><small>معدل النقر</small><b>3.4%</b><svg viewBox="0 0 80 24"><path d="M0 20 L16 16 L32 18 L48 10 L64 8 L80 2" fill="none" stroke="#19F0C3" strokeWidth="3" strokeLinecap="round" /></svg></motion.div>
